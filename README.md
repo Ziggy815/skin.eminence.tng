@@ -14,7 +14,7 @@
 * **Enhanced PVR / Live TV Experience:**
   * **Redesigned OSD Channel Guide (`DialogPVRChannelGuide.xml`):** Wide `1230 px` panel with full program titles, start–end times, season/episode labels, channel logo, LIVE/REC/TIMER badges, and dynamic day-boundary highlighting.
   * **Centered Channel Number Input (`DialogSeekBar.xml`):** Clean centered overlay displaying `PVR.ChannelNumberInput` while zapping by channel number.
-  * **Direct TMDb Info from PVR EPG:** Built-in *„TMDb Info“* button in `DialogPVRInfo.xml` integrating with **[script.eminence2.tvdata](https://github.com/Ziggy815/script.eminence2.tvdata)** (clean video info view without cluttering library buttons).
+  * **Direct TMDb Info from PVR EPG:** Built-in *„TMDb Info“* button in `DialogPVRInfo.xml` integrating with **[script.eminence.tng.tvdata](https://github.com/Ziggy815/script.eminence.tng.tvdata)** (clean video info view without cluttering library buttons).
   * **Upcoming Broadcasts & Redesigned PVR Channel Views:** Integrated `pvr_upcoming.py` helper and clean channel/EPG layouts.
 * **First-Run Migration from `skin.eminence.2`:**
   * On first launch, if existing `skin.eminence.2` settings or `script.skinshortcuts` properties are detected, Eminence TNG offers a one-click dialog to import them automatically.
@@ -31,7 +31,7 @@ For the full Kodi 22 migration history, see [**CHANGELOG_KODI22.md**](CHANGELOG_
   * `script.image.resource.select`
   * `resource.images.weathericons.white`
 * **Optional / Recommended:**
-  * [`script.eminence2.tvdata`](https://github.com/Ziggy815/script.eminence2.tvdata) – full TMDb movie/TV/episode & guest-star info directly from PVR EPG
+  * [`script.eminence.tng.tvdata`](https://github.com/Ziggy815/script.eminence.tng.tvdata) – full TMDb movie/TV/episode & guest-star info directly from PVR EPG
   * `plugin.program.autocompletion`
 
 ---

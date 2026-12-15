@@ -149,8 +149,8 @@
                     <align>center</align>
                     <width>220</width>
                     <include>Defs_OptionButton2</include>
-                    <onclick>RunScript(script.eminence2.tvdata,query=$ESCINFO[ListItem.Title],year=$INFO[ListItem.Year],season=$INFO[ListItem.Season],epnum=$INFO[ListItem.Episode],episode=$ESCINFO[ListItem.EpisodeName])</onclick>
-                    <visible>System.HasAddon(script.eminence2.tvdata) + !String.IsEmpty(ListItem.Title)</visible>
+                    <onclick>RunScript(script.eminence.tng.tvdata,query=$ESCINFO[ListItem.Title],year=$INFO[ListItem.Year],season=$INFO[ListItem.Season],epnum=$INFO[ListItem.Episode],episode=$ESCINFO[ListItem.EpisodeName])</onclick>
+                    <visible>System.HasAddon(script.eminence.tng.tvdata) + !String.IsEmpty(ListItem.Title)</visible>
                 </control>
             </control>
         </control>
