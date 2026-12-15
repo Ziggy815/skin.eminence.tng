@@ -133,6 +133,16 @@
                             <height>72</height>
                             <include>Defs_OptionButton</include>
                         </control>
+                        <!-- TNG -->
+                        <control type="togglebutton" id="8010">
+                            <width>100%</width>
+                            <label>TNG</label>
+                            <altlabel>[COLOR=Selected]TNG[/COLOR]</altlabel>
+                            <usealttexture>ControlGroup(8000).HasFocus(8010)</usealttexture>
+                            <alttexturenofocus colordiffuse="$VAR[HighlightColor]">common/white-50.png</alttexturenofocus>
+                            <height>72</height>
+                            <include>Defs_OptionButton</include>
+                        </control>
                         <!-- RESET SKIN -->
                         <control type="togglebutton" id="8099">
                             <width>100%</width>
@@ -1296,6 +1306,65 @@
                             <height>72</height>
                             <include>Defs_OptionButton</include>
                             <visible>ControlGroup(8000).HasFocus(8009)</visible>
+                        </control>
+
+                        <!-- TNG -->
+                        <control type="label" id="8960">
+                            <width>100%</width>
+                            <label>TNG – Live-TV &amp; TV Data</label>
+                            <height>72</height>
+                            <font>Font-ListInfo-Small-Bold</font>
+                            <include>Defs_OptionButton</include>
+                            <visible>ControlGroup(8000).HasFocus(8010)</visible>
+                        </control>
+                        <control type="radiobutton" id="8961">
+                            <width>100%</width>
+                            <radioposx>settingsradioposx</radioposx>
+                            <label>TMDb Info bei Live-TV OSD (Taste Hoch)</label>
+                            <onclick>Skin.ToggleSetting(tng.disable_osd_tvdata)</onclick>
+                            <selected>!Skin.HasSetting(tng.disable_osd_tvdata)</selected>
+                            <enable>System.HasAddon(script.eminence.tng.tvdata)</enable>
+                            <height>72</height>
+                            <include>Defs_OptionButton</include>
+                            <visible>ControlGroup(8000).HasFocus(8010)</visible>
+                        </control>
+                        <control type="radiobutton" id="8962">
+                            <width>100%</width>
+                            <radioposx>settingsradioposx</radioposx>
+                            <label>TMDb Info-Button im PVR-EPG-Dialog anzeigen</label>
+                            <onclick>Skin.ToggleSetting(tng.disable_epg_tvdata)</onclick>
+                            <selected>!Skin.HasSetting(tng.disable_epg_tvdata)</selected>
+                            <enable>System.HasAddon(script.eminence.tng.tvdata)</enable>
+                            <height>72</height>
+                            <include>Defs_OptionButton</include>
+                            <visible>ControlGroup(8000).HasFocus(8010)</visible>
+                        </control>
+                        <control type="radiobutton" id="8963">
+                            <width>100%</width>
+                            <radioposx>settingsradioposx</radioposx>
+                            <label>Kanalnummern-Overlay im Live-TV anzeigen</label>
+                            <onclick>Skin.ToggleSetting(tng.disable_channel_input)</onclick>
+                            <selected>!Skin.HasSetting(tng.disable_channel_input)</selected>
+                            <height>72</height>
+                            <include>Defs_OptionButton</include>
+                            <visible>ControlGroup(8000).HasFocus(8010)</visible>
+                        </control>
+                        <control type="button" id="8964">
+                            <width>100%</width>
+                            <label>Eminence TNG TV Data Einstellungen öffnen</label>
+                            <onclick>Addon.OpenSettings(script.eminence.tng.tvdata)</onclick>
+                            <enable>System.HasAddon(script.eminence.tng.tvdata)</enable>
+                            <height>72</height>
+                            <include>Defs_OptionButton</include>
+                            <visible>ControlGroup(8000).HasFocus(8010)</visible>
+                        </control>
+                        <control type="button" id="8965">
+                            <width>100%</width>
+                            <label>Einstellungen aus Eminence 2 migrieren</label>
+                            <onclick>RunScript(special://skin/resources/lib/migrate.py)</onclick>
+                            <height>72</height>
+                            <include>Defs_OptionButton</include>
+                            <visible>ControlGroup(8000).HasFocus(8010)</visible>
                         </control>
 
                         <!-- RESET -->

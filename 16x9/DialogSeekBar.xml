@@ -2,7 +2,7 @@
 <window>
     <!-- seekbar -->
     <defaultcontrol always="true">901</defaultcontrol>
-    <visible>!Player.HasGame + [VideoPlayer.IsFullscreen | Window.IsVisible(visualisation)]</visible>
+    <visible>!Player.HasGame + [VideoPlayer.IsFullscreen | Window.IsVisible(visualisation)] + !String.IsEqual(Window(home).Property(eminence.tng.tvdata.active),true)</visible>
     <visible>Player.Caching | Player.Seeking | Player.HasPerformedSeek(3) | Player.Paused | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsVisible(DialogFullScreenInfo.xml) | Window.IsVisible(musicosd) | Window.IsVisible(videoosd) | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogBusy.xml) | Window.IsActive(DialogVolumeBar.xml) | Player.Muted | !String.IsEmpty(Player.SeekNumeric) | !String.IsEmpty(PVR.ChannelNumberInput)</visible>
     <zorder>0</zorder>
     <onload condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo)) + Player.Paused + !Skin.HasSetting(DontPauseOSD)">Play</onload>
@@ -15,7 +15,7 @@
 
         <!-- PVR Channel Number Input Overlay (centered) -->
         <control type="group">
-            <visible>!String.IsEmpty(PVR.ChannelNumberInput)</visible>
+            <visible>!String.IsEmpty(PVR.ChannelNumberInput) + !Skin.HasSetting(tng.disable_channel_input)</visible>
             <animation effect="fade" start="0" end="100" time="120">Visible</animation>
             <animation effect="fade" start="100" end="0" time="120">Hidden</animation>
             <centerleft>50%</centerleft>

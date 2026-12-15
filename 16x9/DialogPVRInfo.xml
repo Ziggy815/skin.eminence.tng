@@ -150,7 +150,7 @@
                     <width>220</width>
                     <include>Defs_OptionButton2</include>
                     <onclick>RunScript(script.eminence.tng.tvdata,query=$ESCINFO[ListItem.Title],year=$INFO[ListItem.Year],season=$INFO[ListItem.Season],epnum=$INFO[ListItem.Episode],episode=$ESCINFO[ListItem.EpisodeName])</onclick>
-                    <visible>System.HasAddon(script.eminence.tng.tvdata) + !String.IsEmpty(ListItem.Title)</visible>
+                    <visible>System.HasAddon(script.eminence.tng.tvdata) + !Skin.HasSetting(tng.disable_epg_tvdata) + !String.IsEmpty(ListItem.Title)</visible>
                 </control>
             </control>
         </control>
