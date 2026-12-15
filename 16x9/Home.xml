@@ -3,6 +3,7 @@
     <!-- home -->
     <backgroundcolor>Background</backgroundcolor>
     <defaultcontrol always="true">9000</defaultcontrol>
+    <onload condition="!Skin.HasSetting(tng.migration_checked)">RunScript(special://skin/resources/lib/migrate.py)</onload>
     <onload>RunScript(script.skinshortcuts,type=buildxml)</onload>
     <onload condition="Skin.HasSetting(EnableColorFilter) + String.IsEmpty(Skin.String(global.background))">Skin.SetString(global.background,special://skin/extras/backgrounds/overlays/pattern0.jpg)</onload>
     <onload>ClearProperty(Header.Label,home)</onload>

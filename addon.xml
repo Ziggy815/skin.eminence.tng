@@ -1,4 +1,4 @@
-<addon id="skin.eminence.2" name="Eminence" provider-name="jurialmunkey" version="4.1.23">
+<addon id="skin.eminence.tng" name="Eminence TNG" provider-name="Ziggy815 (based on jurialmunkey)" version="5.0.0">
     <requires>
         <import addon="xbmc.gui" version="5.18.0" />
         <import addon="xbmc.python" version="3.0.0" optional="true" />
@@ -22,7 +22,8 @@
         <disclaimer lang="hu_HU">Egér és érintőpad eszköz nem támogatott</disclaimer>
         <disclaimer lang="it_IT">Mouse e dispositivi touch non sono supportati</disclaimer>
         <disclaimer lang="zh_CN">不支持鼠标和触摸设备</disclaimer>
-        <description lang="en_GB">Eminence is a skin that aims to be clean, clear, simple and modern.</description>
+        <description lang="en_GB">Eminence TNG (The Next Generation) – independent fork of Eminence 2 by jurialmunkey, modernized for Kodi 22 (Piers) with enhanced PVR/EPG and TMDb integration.</description>
+        <description lang="de_DE">Eminence TNG (The Next Generation) – eigenständiger Fork von Eminence 2 (jurialmunkey), modernisiert für Kodi 22 (Piers) mit erweiterten PVR-/EPG- und TMDb-Funktionen.</description>
         <description lang="hu_HU">Az Eminence egy olyan felszín, amelynek célja, hogy tiszta, világos, egyszerű és modern legyen.</description>
         <description lang="it_IT">Eminence è una skin che mira ad essere pulita, chiara, semplice e moderna.</description>
         <description lang="zh_CN">Eminence 是一款追求干净、清晰、简单和现代风格的皮肤。</description>

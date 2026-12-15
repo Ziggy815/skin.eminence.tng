@@ -1,50 +1,43 @@
-# Eminence 2 (Kodi 22 „Piers“ Edition)
+# Eminence TNG (`skin.eminence.tng`)
 
-A clean, minimalist, and modern skin for Kodi.
+**Eminence: The Next Generation** – a clean, minimalist, and modern skin for **Kodi 22 „Piers“** with a strong focus on Live TV / PVR usability.
 
-> **Note:** This repository is a maintained and modernized **fork** of the original **[skin.eminence.2](https://github.com/jurialmunkey/skin.eminence.2)** by **jurialmunkey**.  
-> It has been extensively updated and refactored for full compatibility with **Kodi 22 (Piers)** (`xbmc.gui` 5.18.0) as well as Kodi 21 (Omega) and Kodi 20 (Nexus).
+> **Attribution:** This repository is an independent **fork** of the original **[skin.eminence.2](https://github.com/jurialmunkey/skin.eminence.2)** by **[jurialmunkey](https://github.com/jurialmunkey)**, extensively modernized and extended for **Kodi 22 (Piers)** (`xbmc.gui` 5.18.0).
 
 ---
 
-## Key Features & Compatibility Updates
+## Key Features & Enhancements
 
 * **Full Kodi 22 „Piers“ Compatibility:**
-  * Updated skin version and GUI dependency targeting `xbmc.gui` version `5.18.0`.
-  * Fully resolved deprecated and removed InfoBools and functions (e.g. replaced `Player.DisplayAfterSeek` with `Player.HasPerformedSeek(3)`, modernized `Integer.IsGreater`, corrected `ListItem.DBType` syntax).
-* **New Dialogs & Windows:**
-  * **Video Manager (`DialogVideoManager.xml`):** Full native skin support for managing video versions and extras introduced in Kodi 21+.
-  * **Native Color Picker (`DialogColorPicker.xml` & `colorbutton`):** Modernized settings color picker controls for subtitles and interface customization.
-  * **Game & RetroPlayer Integration:** Added support for In-Game Saves (`ingamesaves`), Game Controller Ports (`gameports`), Game OSD features, and Savestate previews.
-  * **PVR Enhancements:** Added support for PVR Providers (`MyPVRProviders.xml`) and updated channel guide views.
-  * **Video & Music Info Dialogs:** Added buttons for managing video versions, extras, user ratings, and album/artist playback.
-* **Continuous Integration:** Automated XML syntax validation via GitHub Actions workflow (`tests/validate_xml.py`).
+  * Targets `xbmc.gui` `5.18.0` with deprecated InfoBools and legacy functions cleaned up.
+  * Native support for Kodi 21+/22 Video Versions, Extras (`DialogVideoManager.xml`), Color Picker (`DialogColorPicker.xml`), and RetroPlayer / Game OSD.
+* **Enhanced PVR / Live TV Experience:**
+  * **Redesigned OSD Channel Guide (`DialogPVRChannelGuide.xml`):** Wide `1230 px` panel with full program titles, start–end times, season/episode labels, channel logo, LIVE/REC/TIMER badges, and dynamic day-boundary highlighting.
+  * **Centered Channel Number Input (`DialogSeekBar.xml`):** Clean centered overlay displaying `PVR.ChannelNumberInput` while zapping by channel number.
+  * **Direct TMDb Info from PVR EPG:** Built-in *„TMDb Info“* button in `DialogPVRInfo.xml` integrating with **[script.eminence2.tvdata](https://github.com/Ziggy815/script.eminence2.tvdata)** (clean video info view without cluttering library buttons).
+  * **Upcoming Broadcasts & Redesigned PVR Channel Views:** Integrated `pvr_upcoming.py` helper and clean channel/EPG layouts.
+* **First-Run Migration from `skin.eminence.2`:**
+  * On first launch, if existing `skin.eminence.2` settings or `script.skinshortcuts` properties are detected, Eminence TNG offers a one-click dialog to import them automatically.
+* **Continuous Integration:** Automated XML syntax validation (`tests/validate_xml.py`).
 
-For an in-depth list of all technical fixes, adjustments, and changes, please refer to [**CHANGELOG_KODI22.md**](CHANGELOG_KODI22.md).
+For the full Kodi 22 migration history, see [**CHANGELOG_KODI22.md**](CHANGELOG_KODI22.md).
 
 ---
 
-## Dependencies & Supported Addons
-
-The skin automatically utilizes the following addons when installed:
+## Dependencies & Recommended Addons
 
 * **Required:**
   * `script.skinshortcuts`
   * `script.image.resource.select`
   * `resource.images.weathericons.white`
-* **Supported / Optional:**
+* **Optional / Recommended:**
+  * [`script.eminence2.tvdata`](https://github.com/Ziggy815/script.eminence2.tvdata) – full TMDb movie/TV/episode & guest-star info directly from PVR EPG
   * `plugin.program.autocompletion`
 
 ---
 
-## Credits & Attribution
+## Credits & License
 
-* Original skin concept and creation by **[jurialmunkey](https://github.com/jurialmunkey)**.
-* Additional translations, improvements, and Kodi 22 compatibility updates by contributors and maintainers.
-
----
-
-## License
-
-This work is licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License (CC BY-NC-SA 3.0)**.  
-To view a copy of this license, visit [http://creativecommons.org/licenses/by-nc-sa/3.0/](http://creativecommons.org/licenses/by-nc-sa/3.0/) or refer to [LICENSE.txt](LICENSE.txt).
+* Original skin design and creation by **[jurialmunkey](https://github.com/jurialmunkey)**.
+* Kodi 22 modernization, PVR/EPG overhaul, and Eminence TNG maintenance by **[Ziggy815](https://github.com/Ziggy815)**.
+* Licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License (CC BY-NC-SA 3.0)** – see [LICENSE.txt](LICENSE.txt).

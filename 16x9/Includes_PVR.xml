@@ -756,7 +756,7 @@
                             <label>[UPPERCASE]$INFO[ListItem.Property(SubLine)][/UPPERCASE]</label>
                         </control>
                     </focusedlayout>
-                    <content limit="4">plugin://skin.eminence.2/?action=upcoming&amp;path=$INFO[ListItem.FileNameAndPath]&amp;channelnumber=$INFO[ListItem.ChannelNumberLabel]&amp;limit=4</content>
+                    <content limit="4">plugin://skin.eminence.tng/?action=upcoming&amp;path=$INFO[ListItem.FileNameAndPath]&amp;channelnumber=$INFO[ListItem.ChannelNumberLabel]&amp;limit=4</content>
                 </control>
                 <!-- Instant native fallback while plugin list loads -->
                 <control type="group">
