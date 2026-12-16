@@ -824,7 +824,7 @@
                 <font>Font-Sublabel</font>
                 <aligny>top</aligny>
                 <textcolor>$VAR[Furniture_TopBar_SubLabel_Color]</textcolor>
-                <label>[COLOR=$VAR[HighlightColor2]]$INFO[VideoPlayer.ChannelNumberLabel,,.  ]$INFO[VideoPlayer.ChannelName][/COLOR]</label>
+                <label>[COLOR=$VAR[HighlightColor2]]$INFO[VideoPlayer.ChannelNumberLabel,,.  ]$INFO[VideoPlayer.ChannelName][/COLOR]$INFO[PVR.EpgEventRemainingTime(mins),  •  , Minuten verbleibend]</label>
                 <visible>Player.HasVideo + VideoPlayer.Content(livetv)</visible>
             </control>
             <control type="grouplist">

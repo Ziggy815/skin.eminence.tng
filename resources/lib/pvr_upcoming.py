@@ -214,14 +214,17 @@ def main():
         if episode_name:
             sub_parts.append(episode_name)
 
+        sub_short_parts = list(sub_parts)
         if not sub_parts:
             # Fallback if no episode metadata is provided by EPG
             if genre_str:
                 sub_parts.append(genre_str)
+                sub_short_parts.append(genre_str)
             if end_hhmm:
                 sub_parts.append(f"Bis {end_hhmm}")
 
         subline_str = " · ".join(sub_parts)
+        subline_short_str = " · ".join(sub_short_parts)
 
         li = xbmcgui.ListItem(label=title, label2=start_hhmm, offscreen=True)
         li.setProperty("StartTime", start_hhmm)
@@ -230,6 +233,7 @@ def main():
         li.setProperty("Season", str(season_num) if season_num is not None else "")
         li.setProperty("Episode", str(episode_num) if episode_num is not None else "")
         li.setProperty("SubLine", subline_str)
+        li.setProperty("SubLineShort", subline_short_str)
 
         info_tag = li.getVideoInfoTag()
         info_tag.setTitle(title)

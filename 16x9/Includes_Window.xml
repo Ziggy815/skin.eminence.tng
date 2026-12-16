@@ -1361,10 +1361,10 @@
     </include>
     <include name="Window_OSD_Left_Video">
         <control type="button" id="1">
-            <description>Audio Settings</description>
-            <label>292</label>
-            <onclick>ActivateWindow(osdaudiosettings)</onclick>
-			<onup>9312</onup>
+            <description>Subtitles</description>
+            <label>$LOCALIZE[287]</label>
+            <onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+            <onup>9302</onup>
             <include>Defs_OSDButton</include>
         </control>
         <control type="button" id="2">
@@ -1374,10 +1374,10 @@
             <include>Defs_OSDButton</include>
         </control>
         <control type="button" id="3">
-            <description>Playlist</description>
-            <label>$LOCALIZE[287]</label>
-            <onclick>ActivateWindow(osdsubtitlesettings)</onclick>
-            <onup>9302</onup>
+            <description>Audio Settings</description>
+            <label>292</label>
+            <onclick>ActivateWindow(osdaudiosettings)</onclick>
+			<onup>9312</onup>
             <include>Defs_OSDButton</include>
         </control>
     </include>
@@ -1584,10 +1584,10 @@
             </control>
 
             <control type="group">
-                <visible allowhiddenfocus="true">ControlGroup(9300).HasFocus() | Control.HasFocus(3)</visible>
+                <visible allowhiddenfocus="true">ControlGroup(9300).HasFocus() | Control.HasFocus(1)</visible>
                 <visible>Window.IsVisible(videoosd)</visible>
                 <bottom>64</bottom>
-                <centerleft>572</centerleft>
+                <centerleft>170</centerleft>
                 <width>320</width>
                 <height>207</height>
                 <control type="image">
@@ -1606,9 +1606,9 @@
                     <top>0</top>
                     <bottom>0</bottom>
                     <onup>noop</onup>
-                    <ondown>3</ondown>
-                    <onleft>3</onleft>
-                    <onright>3</onright>
+                    <ondown>1</ondown>
+                    <onleft>1</onleft>
+                    <onright>1</onright>
                     <itemgap>0</itemgap>
                     <orientation>vertical</orientation>
                     <scrolltime>200</scrolltime>
@@ -1641,10 +1641,10 @@
                 </control>
             </control>
             <control type="group">
-                <visible allowhiddenfocus="true">ControlGroup(9310).HasFocus() | Control.HasFocus(1)</visible>
+                <visible allowhiddenfocus="true">ControlGroup(9310).HasFocus() | Control.HasFocus(3)</visible>
                 <visible>Window.IsVisible(videoosd)</visible>
                 <bottom>64</bottom>
-                <centerleft>170</centerleft>
+                <centerleft>572</centerleft>
                 <width>320</width>
                 <height>138</height>
                 <control type="image">
@@ -1663,9 +1663,9 @@
                     <top>0</top>
                     <bottom>0</bottom>
                     <onup>noop</onup>
-                    <ondown>1</ondown>
-                    <onleft>1</onleft>
-                    <onright>1</onright>
+                    <ondown>3</ondown>
+                    <onleft>3</onleft>
+                    <onright>3</onright>
                     <itemgap>0</itemgap>
                     <orientation>vertical</orientation>
                     <scrolltime>200</scrolltime>
@@ -2161,6 +2161,132 @@
                 <height>281</height>
                 <texture background="true">$VAR[Image_ClearArtOSD]</texture>
                 <visible>Skin.HasSetting(osd.showclearart)</visible>
+            </control>
+            <!-- PVR OSD Upcoming 2 Broadcasts Strip -->
+            <control type="group">
+                <visible>VideoPlayer.Content(LiveTV) + Window.IsActive(videoosd) + !Player.Seeking + String.IsEmpty(Window(home).Property(osdinfo))</visible>
+                <visible>Integer.IsGreater(Container(5060).NumItems,0) | !String.IsEmpty(VideoPlayer.NextTitle)</visible>
+                <bottom>16</bottom>
+                <left>0</left>
+                <right>0</right>
+                <height>84</height>
+                <control type="image">
+                    <width>100%</width>
+                    <height>100%</height>
+                    <texture colordiffuse="d9181818">common/white.png</texture>
+                </control>
+                <control type="list" id="5060">
+                    <left>bigpad</left>
+                    <right>400</right>
+                    <top>6</top>
+                    <height>72</height>
+                    <orientation>vertical</orientation>
+                    <itemlayout width="1496" height="36">
+                        <control type="label">
+                            <left>0</left>
+                            <width>190</width>
+                            <height>36</height>
+                            <aligny>center</aligny>
+                            <font>Font-ListInfo-Small-Bold</font>
+                            <textcolor>$VAR[HighlightColor2]</textcolor>
+                            <label>$INFO[ListItem.Property(StartTime)]$INFO[ListItem.Property(EndTime), - ,]</label>
+                        </control>
+                        <control type="label">
+                            <left>200</left>
+                            <right>0</right>
+                            <height>36</height>
+                            <aligny>center</aligny>
+                            <font>Font-ListInfo-Small</font>
+                            <textcolor>MainLabel</textcolor>
+                            <label>$INFO[ListItem.Label]$INFO[ListItem.Property(SubLineShort),  [COLOR=SubLabel]·  ,[/COLOR]]</label>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="1496" height="36">
+                        <control type="label">
+                            <left>0</left>
+                            <width>190</width>
+                            <height>36</height>
+                            <aligny>center</aligny>
+                            <font>Font-ListInfo-Small-Bold</font>
+                            <textcolor>$VAR[HighlightColor2]</textcolor>
+                            <label>$INFO[ListItem.Property(StartTime)]$INFO[ListItem.Property(EndTime), - ,]</label>
+                        </control>
+                        <control type="label">
+                            <left>200</left>
+                            <right>0</right>
+                            <height>36</height>
+                            <aligny>center</aligny>
+                            <font>Font-ListInfo-Small</font>
+                            <textcolor>MainLabel</textcolor>
+                            <label>$INFO[ListItem.Label]$INFO[ListItem.Property(SubLineShort),  [COLOR=SubLabel]·  ,[/COLOR]]</label>
+                        </control>
+                    </focusedlayout>
+                    <content limit="2">plugin://skin.eminence.tng/?action=upcoming&amp;channelnumber=$INFO[VideoPlayer.ChannelNumberLabel]&amp;limit=2</content>
+                </control>
+                <!-- Instant native fallback while plugin loads -->
+                <control type="group">
+                    <visible>!Integer.IsGreater(Container(5060).NumItems,0) + !String.IsEmpty(VideoPlayer.NextTitle)</visible>
+                    <left>bigpad</left>
+                    <right>400</right>
+                    <top>6</top>
+                    <height>36</height>
+                    <control type="label">
+                        <left>0</left>
+                        <width>190</width>
+                        <height>36</height>
+                        <aligny>center</aligny>
+                        <font>Font-ListInfo-Small-Bold</font>
+                        <textcolor>$VAR[HighlightColor2]</textcolor>
+                        <label>$INFO[VideoPlayer.NextStartTime]$INFO[VideoPlayer.NextEndTime, - ,]</label>
+                    </control>
+                    <control type="label">
+                        <left>200</left>
+                        <right>0</right>
+                        <height>36</height>
+                        <aligny>center</aligny>
+                        <font>Font-ListInfo-Small</font>
+                        <textcolor>MainLabel</textcolor>
+                        <label>$INFO[VideoPlayer.NextTitle]</label>
+                    </control>
+                </control>
+                <!-- Right-side media flags & channel picon -->
+                <control type="grouplist">
+                    <right>bigpad</right>
+                    <top>10</top>
+                    <width>360</width>
+                    <height>64</height>
+                    <align>right</align>
+                    <orientation>horizontal</orientation>
+                    <itemgap>20</itemgap>
+                    <control type="image">
+                        <width>58</width>
+                        <height>64</height>
+                        <aspectratio aligny="center">keep</aspectratio>
+                        <visible>!String.IsEmpty(VideoPlayer.VideoResolution)</visible>
+                        <texture colordiffuse="LineLabel" fallback="indicator/resolution/480.png">$INFO[VideoPlayer.VideoResolution,indicator/resolution/,.png]</texture>
+                    </control>
+                    <control type="image">
+                        <width>58</width>
+                        <height>64</height>
+                        <aspectratio aligny="center">keep</aspectratio>
+                        <visible>!String.IsEmpty(VideoPlayer.AudioCodec)</visible>
+                        <texture colordiffuse="LineLabel">$INFO[VideoPlayer.AudioCodec,indicator/audio/,.png]</texture>
+                    </control>
+                    <control type="image">
+                        <width>58</width>
+                        <height>64</height>
+                        <aspectratio aligny="center">keep</aspectratio>
+                        <visible>!String.IsEmpty(VideoPlayer.AudioChannels)</visible>
+                        <texture colordiffuse="LineLabel" fallback="indicator/fallback.png">$INFO[VideoPlayer.AudioChannels,indicator/channels/,.png]</texture>
+                    </control>
+                    <control type="image">
+                        <width>110</width>
+                        <height>64</height>
+                        <aspectratio align="right" aligny="center">keep</aspectratio>
+                        <visible>!String.IsEmpty(Player.Art(thumb))</visible>
+                        <texture background="true">$INFO[Player.Art(thumb)]</texture>
+                    </control>
+                </control>
             </control>
             <control type="group">
                 <width>100%</width>
