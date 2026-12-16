@@ -1328,6 +1328,27 @@
                             <include>Defs_OptionButton</include>
                             <visible>ControlGroup(8000).HasFocus(8010)</visible>
                         </control>
+                        <control type="radiobutton" id="8966">
+                            <width>100%</width>
+                            <radioposx>settingsradioposx</radioposx>
+                            <label>TMDb Info bei lokalen Filmen/Serien (Taste Hoch)</label>
+                            <onclick>Skin.ToggleSetting(tng.disable_osd_tvdata_local)</onclick>
+                            <selected>!Skin.HasSetting(tng.disable_osd_tvdata_local)</selected>
+                            <enable>System.HasAddon(script.eminence.tng.tvdata)</enable>
+                            <height>72</height>
+                            <include>Defs_OptionButton</include>
+                            <visible>ControlGroup(8000).HasFocus(8010)</visible>
+                        </control>
+                        <control type="button" id="8967">
+                            <width>100%</width>
+                            <label>Video-Addons für OSD TMDb-Info auswählen</label>
+                            <label2 fallback="Keine">$INFO[Skin.String(tng.osd_addons_label)]</label2>
+                            <onclick>RunScript(script.eminence.tng.tvdata,action=select_addons)</onclick>
+                            <enable>System.HasAddon(script.eminence.tng.tvdata)</enable>
+                            <height>72</height>
+                            <include>Defs_OptionButton</include>
+                            <visible>ControlGroup(8000).HasFocus(8010)</visible>
+                        </control>
                         <control type="radiobutton" id="8962">
                             <width>100%</width>
                             <radioposx>settingsradioposx</radioposx>
